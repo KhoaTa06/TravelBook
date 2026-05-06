@@ -11,4 +11,5 @@ python-multipart
 pytest
 httpx
 websockets
-psycopg2
+psycopg2-binary
+stripe

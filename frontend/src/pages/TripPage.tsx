@@ -176,7 +176,7 @@ export default function TripPage() {
     <div className="page-container">
       <button
         onClick={() => navigate(-1)}
-        className="btn-secondary"
+        className="btn-secondary btn btn-outline-secondary"
         style={{ marginBottom: "1.5rem" }}
       >
         ← Back
@@ -184,18 +184,17 @@ export default function TripPage() {
 
       <div className="trip-detail-card">
         {showParticipantsModal && (
-          <div className="modal-overlay" onClick={() => setShowParticipantsModal(false)}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-overlay modal d-block" onClick={() => setShowParticipantsModal(false)}>
+            <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content">
               <div className="modal-header">
                 <h2>Add Participants</h2>
-                <button className="modal-close" onClick={() => setShowParticipantsModal(false)}>
-                  ×
-                </button>
+                <button className="modal-close btn-close btn-close-white" aria-label="Close" onClick={() => setShowParticipantsModal(false)} />
               </div>
 
               <div className="modal-body">
                 {!friends || friends.length === 0 ? (
-                  <p>No friends available to add yet.</p>
+                  <p className="mb-0">No friends available to add yet.</p>
                 ) : (
                   <FriendsList
                     friends={friends}
@@ -205,6 +204,7 @@ export default function TripPage() {
                   />
                 )}
               </div>
+            </div>
             </div>
           </div>
         )}
