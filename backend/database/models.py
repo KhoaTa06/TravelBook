@@ -212,3 +212,27 @@ class Notification(NotificationBase, table=True):
     user_id: int = Field(foreign_key="user.id")
     is_read: bool = Field(default=False)
     created_at: datetime = Field(sa_column=Column(TIMESTAMP(timezone=True), default=datetime.now()))
+
+################################################
+#
+# Event Models
+#
+################################################
+
+class PaymentIntentRequest(SQLModel):
+    amount: int
+
+class SubscriptionCreate(SQLModel, table=False):
+    tier : int
+    monthly: bool
+    price: int
+    start_date: datetime = Field(sa_column=Column(TIMESTAMP(timezone=True)))
+    
+
+class Subscription(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id")
+    tier : int
+    monthly: bool
+    price:int
+    start_date: datetime = Field(sa_column=Column(TIMESTAMP(timezone=True)))
