@@ -1,5 +1,6 @@
 // src/components/TripCreation.jsx
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { useTrip } from "../hooks/useTrip";
 import { useMessage } from "../hooks/useMessage";
 
@@ -21,19 +22,20 @@ export default function TripCreation({ onClose = null, onTripCreated = null }) {
     if (onClose) onClose();
   }
 
-  return (
-    <div className="modal-overlay" onClick={() => onClose && onClose()}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+  const modal = (
+    <div className="modal-overlay modal d-block" onClick={() => onClose && onClose()}>
+      <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content">
         <div className="modal-header">
           <h2>Plan a New Trip</h2>
-          <button className="modal-close" onClick={() => onClose && onClose()}>×</button>
+          <button className="modal-close btn-close btn-close-white" aria-label="Close" onClick={() => onClose && onClose()} />
         </div>
 
         <div className="modal-body">
           <div className="field-group" style={{ marginBottom: "var(--space-md)" }}>
             <label className="field-label">Trip Name</label>
             <input
-              className="text-input"
+              className="text-input form-control"
               value={tripName}
               onChange={(e) => setTripName(e.target.value)}
               placeholder="e.g. Spring Break Europe 🌍"
@@ -43,7 +45,7 @@ export default function TripCreation({ onClose = null, onTripCreated = null }) {
           </div>
 
           <button
-            className="btn-primary btn-full"
+            className="btn-primary btn btn-primary btn-full"
             style={{ borderRadius: "var(--radius-md)", padding: "clamp(0.65rem,1vw,0.9rem)" }}
             onClick={saveTrip}
             disabled={saving || !tripName.trim()}
@@ -53,9 +55,14 @@ export default function TripCreation({ onClose = null, onTripCreated = null }) {
         </div>
 
         <div className="modal-footer">
-          <button className="btn-secondary" onClick={() => onClose && onClose()}>Cancel</button>
+          <button className="btn-secondary btn btn-outline-secondary" onClick={() => onClose && onClose()}>Cancel</button>
         </div>
+      </div>
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return modal;
+
+  return createPortal(modal, document.body);
 }

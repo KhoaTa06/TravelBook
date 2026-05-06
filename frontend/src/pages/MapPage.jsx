@@ -151,16 +151,16 @@ export default function MapPage() {
   }
 
   if (isLoadingTrips) return (
-    <div className="page-container">
-      <div className="card" style={{ textAlign:"center", padding:"4rem 2rem" }}>
+    <div className="page-container container">
+      <div className="card shadow-sm text-center p-5">
         <h3 style={{ marginBottom:"0.5rem" }}>Loading trips...</h3>
       </div>
     </div>
   );
 
   if (tripsError) return (
-    <div className="page-container">
-      <div className="card" style={{ textAlign:"center", padding:"4rem 2rem" }}>
+    <div className="page-container container">
+      <div className="card shadow-sm text-center p-5">
         <h3 style={{ marginBottom:"0.5rem" }}>Unable to load trips</h3>
         <p className="text-muted">{tripsError.message}</p>
       </div>
@@ -168,8 +168,8 @@ export default function MapPage() {
   );
 
   if (!trips || trips.length === 0) return (
-    <div className="page-container">
-      <div className="card" style={{ textAlign:"center", padding:"4rem 2rem" }}>
+    <div className="page-container container">
+      <div className="card shadow-sm text-center p-5">
         <div style={{ fontSize:"3rem", marginBottom:"1rem", opacity:0.4 }}>🗺️</div>
         <h3 style={{ marginBottom:"0.5rem" }}>No trips found</h3>
         <p className="text-muted">Create a trip first, then you can pin map locations to it.</p>
@@ -178,16 +178,16 @@ export default function MapPage() {
   );
 
   return (
-    <div className="page-container">
-      <div className="page-header">
+    <div className="page-container container">
+      <div className="page-header d-flex align-items-center justify-content-between">
         <div>
-          <h2 className="page-title">Map Explorer</h2>
+          <h2 className="page-title mb-0">Map Explorer</h2>
         </div>
       </div>
 
       <div className="field-group mb-2">
         <label className="field-label">Search a place</label>
-        <input ref={inputRef} className="text-input" placeholder="e.g. Eiffel Tower, Tokyo, Central Park…" />
+        <input ref={inputRef} className="text-input form-control" placeholder="e.g. Eiffel Tower, Tokyo, Central Park…" />
       </div>
 
       <div className="map-wrapper">
@@ -217,14 +217,14 @@ export default function MapPage() {
       />
 
       {selectedLocation && (
-        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "var(--space-md)", borderColor: "rgba(244,162,97,0.3)", animation: "slideDown 0.2s var(--ease)" }}>
+        <div className="card shadow-sm d-flex flex-column gap-3 mb-3" style={{ borderColor: "rgba(244,162,97,0.3)", animation: "slideDown 0.2s var(--ease)" }}>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem" }}>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--muted)", marginBottom: "0.25rem" }}>Selected Location</div>
               <div style={{ fontWeight: 600, fontSize: "1.1rem", color: "var(--cream)" }}>📍 {selectedLocation.name}</div>
               <div style={{ fontSize: "0.78rem", marginTop: "0.1rem", color: "var(--cream)" }}>{selectedLocation.lat.toFixed(4)}, {selectedLocation.lng.toFixed(4)}</div>
             </div>
-            <button className="btn-teal" onClick={() => setShowEventModal(true)} disabled={!selectedTrip} style={{ flexShrink: 0 }}>
+            <button className="btn-teal btn btn-success" onClick={() => setShowEventModal(true)} disabled={!selectedTrip} style={{ flexShrink: 0 }}>
               ✓ Add to Trip
             </button>
           </div>

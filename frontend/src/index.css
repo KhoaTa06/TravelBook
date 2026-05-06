@@ -35,6 +35,24 @@
   --space-md: clamp(0.8rem,  1.2vw,  1.5rem);
   --space-lg: clamp(1.2rem,  2vw,    2.5rem);
   --space-xl: clamp(1.8rem,  3vw,    4rem);
+
+  /* Bootstrap theme bridge */
+  --bs-body-bg: var(--navy);
+  --bs-body-color: var(--cream);
+  --bs-primary: var(--amber);
+  --bs-primary-rgb: 244, 162, 97;
+  --bs-secondary: var(--muted);
+  --bs-secondary-rgb: 123, 143, 166;
+  --bs-border-color: var(--border-mid);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-modal-bg: var(--navy-card);
+  --bs-modal-color: var(--cream);
+  --bs-modal-border-color: var(--border-mid);
+  --bs-card-bg: var(--glass);
+  --bs-card-color: var(--cream);
+  --bs-card-border-color: var(--border-mid);
+  --bs-font-sans-serif: var(--font-body);
 }
 
 html {

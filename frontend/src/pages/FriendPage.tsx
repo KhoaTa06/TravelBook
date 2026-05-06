@@ -65,12 +65,12 @@ export default function FriendPage() {
   };
 
   return (
-    <div className="page-container">
-      <h1>Friends</h1>
+    <div className="page-container container">
+      <h1 className="mb-4">Friends</h1>
 
       {/* Friends List Section */}
-      <div className="friends-section">
-        <h2>Your Friends ({friends?.length || 0})</h2>
+      <div className="friends-section card shadow-sm mb-4">
+        <h2 className="h4 mb-3">Your Friends ({friends?.length || 0})</h2>
 
         {isLoadingFriends ? (
           <p>Loading friends...</p>
@@ -82,24 +82,24 @@ export default function FriendPage() {
       </div>
 
       {/* Suggestions Section */}
-      <div className="suggestions-section">
-        <h2>Suggested Friends</h2>
+      <div className="suggestions-section card shadow-sm">
+        <h2 className="h4 mb-3">Suggested Friends</h2>
         {isLoadingSuggestedFriends ? (
           <p>Loading suggestions...</p>
         ) : !suggestedFriends || suggestedFriends.length === 0 ? (
           <p>No suggestions available.</p>
         ) : (
           <>
-            <div className="suggestions-list">
+            <div className="suggestions-list d-flex flex-column gap-2">
               {suggestedFriends.map((suggestion) => (
-                <div key={suggestion.id} className="suggestion-card">
+                <div key={suggestion.id} className="suggestion-card d-flex justify-content-between align-items-center">
                   <div className="suggestion-info">
                     <h3>{suggestion.name}</h3>
                     <p className="suggestion-meta">{suggestion.mutual} mutual friends</p>
                   </div>
                   <button
                     onClick={() => handleAddFriend(suggestion.id, suggestion.name)}
-                    className="btn-primary"
+                    className="btn-primary btn btn-primary"
                     disabled={sendingRequest === suggestion.id}
                     style={{
                       padding: "8px 12px",
@@ -116,7 +116,7 @@ export default function FriendPage() {
             <button
               onClick={handleLoadMore}
               disabled={loadingMore}
-              className="btn-secondary"
+              className="btn-secondary btn btn-outline-secondary"
               style={{
                 marginTop: "16px",
                 padding: "10px 16px",

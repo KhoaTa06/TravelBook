@@ -183,3 +183,32 @@ class Album(SQLModel, table=True):
     trip_id: Optional[int] = Field(default=None, foreign_key="trip.id")
     link: Optional[str] = None
     trip: "Trip" = Relationship(back_populates="albums")
+
+################################################
+#
+# Notification Models
+#
+################################################
+
+class NotificationBase(SQLModel):
+    title: str
+    message: str
+    type: str = Field(default="info")
+
+
+class NotificationCreate(NotificationBase, table=False):
+    pass
+
+
+class NotificationUpdate(SQLModel, table=False):
+    title: Optional[str] = None
+    message: Optional[str] = None
+    type: Optional[str] = None
+    is_read: Optional[bool] = None
+
+
+class Notification(NotificationBase, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id")
+    is_read: bool = Field(default=False)
+    created_at: datetime = Field(sa_column=Column(TIMESTAMP(timezone=True), default=datetime.now()))

@@ -12,6 +12,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import CalendarPage from "./pages/CalendarPage";
 import SignupPage from "./pages/SignupPage";
 import FriendPage from "./pages/FriendPage";
+import NotificationPage from "./pages/NotificationPage";
 import { useAuth } from "./hooks/useAuth";
 import BillingPage from "./pages/BillingPage";
 
@@ -70,6 +71,12 @@ function App() {
           <Route path="/billing" element={
               <ProtectedRoute user={user}>
                 <BillingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/notifications" element={
+              <ProtectedRoute user={user}>
+                <NotificationPage />
               </ProtectedRoute>
             }
           />

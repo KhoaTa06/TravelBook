@@ -39,13 +39,13 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
+    <div className="auth-container container-fluid">
+      <div className="auth-card card shadow-lg">
         <div className="auth-logo">✈ TravelBook</div>
-        <h1 className="auth-heading">Create account</h1>
-        <p className="auth-subtitle">Join and start planning trips with friends.</p>
-        {error && <div className="auth-error">{error}</div>}
-        <form onSubmit={handleSubmit} className="auth-form">
+        <h1 className="auth-heading h2">Create account</h1>
+        <p className="auth-subtitle text-body-secondary">Join and start planning trips with friends.</p>
+        {error && <div className="auth-error alert alert-danger py-2">{error}</div>}
+        <form onSubmit={handleSubmit} className="auth-form d-flex flex-column gap-2">
           {[
             { label: "Full Name",        val: name,            set: setName,            type: "text",     ph: "Enter your full name" },
             { label: "Username",         val: username,        set: setUsername,        type: "text",     ph: "Choose a username" },
@@ -55,14 +55,14 @@ export default function SignupPage() {
           ].map(({ label, val, set, type, ph }) => (
             <div className="field-group" key={label}>
               <label className="field-label">{label}</label>
-              <input className="text-input" type={type} value={val} onChange={(e) => set(e.target.value)} placeholder={ph} disabled={loading} />
+              <input className="text-input form-control" type={type} value={val} onChange={(e) => set(e.target.value)} placeholder={ph} disabled={loading} />
             </div>
           ))}
-          <button type="submit" className="btn-primary auth-btn" disabled={loading}>
+          <button type="submit" className="btn-primary btn btn-primary auth-btn" disabled={loading}>
             {loading ? "Creating account…" : "Create account →"}
           </button>
         </form>
-        <div className="auth-footer">
+        <div className="auth-footer text-center">
           Already have an account? <Link to="/login" className="auth-link">Sign in</Link>
         </div>
       </div>

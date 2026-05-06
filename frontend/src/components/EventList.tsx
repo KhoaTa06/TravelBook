@@ -122,7 +122,7 @@ export default function EventList({ events = [], tripId, title = "Events" }: Eve
 	};
 
 	return (
-		<div className="card">
+		<div className="card shadow-sm">
 			<EventEdit
 				open={showCreateModal}
 				event={{
@@ -153,10 +153,10 @@ export default function EventList({ events = [], tripId, title = "Events" }: Eve
 				onSave={handleSaveEvent}
 			/>
 
-		<div className="card-header-row">
+		<div className="card-header-row d-flex align-items-center justify-content-between">
 			<h3>{title}</h3>
 			<button
-				className="btn-primary event-add-btn"
+				className="btn-primary btn btn-primary event-add-btn"
 				onClick={() => setShowCreateModal(true)}
 			>
 				+
@@ -164,11 +164,11 @@ export default function EventList({ events = [], tripId, title = "Events" }: Eve
 		</div>
 
 		{isLoading ? (
-			<p className="text-cream">Loading events...</p>
+			<p className="text-cream mb-0">Loading events...</p>
 		) : orderedEvents.length === 0 ? (
-			<p className="text-cream">No events yet.</p>
+			<p className="text-cream mb-0">No events yet.</p>
 		) : (
-			<div className="event-list">
+			<div className="event-list list-group list-group-flush">
 				{orderedEvents.map((event) => (
 					<div
 						key={event.id}

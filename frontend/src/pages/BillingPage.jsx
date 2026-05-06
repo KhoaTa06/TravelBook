@@ -13,11 +13,12 @@ function PaymentModal({ onClose, card, setCard }) {
   const formatExpiry = (v) => v.replace(/\D/g, "").slice(0, 4).replace(/(.{2})/, "$1/");
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay modal d-block" onClick={onClose}>
+      <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header" style={{ border: "none", paddingBottom: 0 }}>
           <h3 className="modal-title">Update Payment Method</h3>
-          <button onClick={onClose} className="modal-close-btn">✕</button>
+          <button onClick={onClose} className="modal-close-btn btn-close btn-close-white" aria-label="Close" />
         </div>
         <div className="card-preview">
           <div className="card-chip">▣</div>
@@ -27,13 +28,14 @@ function PaymentModal({ onClose, card, setCard }) {
             <div><div className="card-label">Expires</div><div className="card-value">{card.expiry || "MM/YY"}</div></div>
           </div>
         </div>
-        <div className="form-group"><label className="form-label">Cardholder Name</label><input className="form-input" placeholder="John Smith" value={card.name} onChange={(e) => setCard({ ...card, name: e.target.value })} /></div>
-        <div className="form-group"><label className="form-label">Card Number</label><input className="form-input" placeholder="1234 5678 9012 3456" value={card.number} onChange={(e) => setCard({ ...card, number: formatNumber(e.target.value) })} /></div>
+        <div className="form-group"><label className="form-label">Cardholder Name</label><input className="form-input form-control" placeholder="John Smith" value={card.name} onChange={(e) => setCard({ ...card, name: e.target.value })} /></div>
+        <div className="form-group"><label className="form-label">Card Number</label><input className="form-input form-control" placeholder="1234 5678 9012 3456" value={card.number} onChange={(e) => setCard({ ...card, number: formatNumber(e.target.value) })} /></div>
         <div className="form-row">
-          <div className="form-group"><label className="form-label">Expiry</label><input className="form-input" placeholder="MM/YY" value={card.expiry} onChange={(e) => setCard({ ...card, expiry: formatExpiry(e.target.value) })} /></div>
-          <div className="form-group"><label className="form-label">CVC</label><input className="form-input" placeholder="•••" maxLength={3} value={card.cvc} onChange={(e) => setCard({ ...card, cvc: e.target.value.replace(/\D/g, "").slice(0, 3) })} /></div>
+          <div className="form-group"><label className="form-label">Expiry</label><input className="form-input form-control" placeholder="MM/YY" value={card.expiry} onChange={(e) => setCard({ ...card, expiry: formatExpiry(e.target.value) })} /></div>
+          <div className="form-group"><label className="form-label">CVC</label><input className="form-input form-control" placeholder="•••" maxLength={3} value={card.cvc} onChange={(e) => setCard({ ...card, cvc: e.target.value.replace(/\D/g, "").slice(0, 3) })} /></div>
         </div>
-        <button className="btn-submit" onClick={onClose}>Save Payment Method</button>
+        <button className="btn-submit btn btn-primary w-100" onClick={onClose}>Save Payment Method</button>
+      </div>
       </div>
     </div>
   );
@@ -48,14 +50,14 @@ export default function BillingPage() {
   const isCurrentPlan = (plan) => plan.name === currentPlan.name;
 
   return (
-    <div className="page-container">
+    <div className="page-container container">
       {showPayment && <PaymentModal onClose={() => setShowPayment(false)} card={card} setCard={setCard} />}
       <div className="billing-container">
-        <h1 className="billing-heading">Choose your plan</h1>
+        <h1 className="billing-heading mb-4">Choose your plan</h1>
 
         <div className="toggle-wrapper">
-          <button className={`toggle-btn${billing === "monthly" ? " active" : ""}`} onClick={() => setBilling("monthly")}>Monthly</button>
-          <button className={`toggle-btn${billing === "yearly"  ? " active" : ""}`} onClick={() => setBilling("yearly")}>
+          <button className={`toggle-btn btn btn-outline-secondary${billing === "monthly" ? " active" : ""}`} onClick={() => setBilling("monthly")}>Monthly</button>
+          <button className={`toggle-btn btn btn-outline-secondary${billing === "yearly"  ? " active" : ""}`} onClick={() => setBilling("yearly")}>
             Yearly
             <span style={{ background:"rgba(59,130,246,0.3)", border:"1px solid rgba(59,130,246,0.4)", color:"#93c5fd", fontSize:"0.7rem", padding:"2px 8px", borderRadius:"20px" }}>Save 20%</span>
           </button>
@@ -65,7 +67,7 @@ export default function BillingPage() {
           {plans.map((plan) => {
             const price = billing === "yearly" ? Math.round(plan.price * 0.8) : plan.price;
             return (
-              <div key={plan.name} className={`plan-card${isCurrentPlan(plan) ? " active" : ""}`}>
+              <div key={plan.name} className={`plan-card card shadow-sm${isCurrentPlan(plan) ? " active" : ""}`}>
                 {isCurrentPlan(plan) && <div className="current-badge">Current Plan</div>}
                 <h2 className="plan-name">{plan.name}</h2>
                 <p className="plan-desc">{plan.description}</p>
@@ -73,7 +75,7 @@ export default function BillingPage() {
                 <ul className="feature-list">
                   {plan.features.map((f) => <li key={f} className="feature-item"><span className="feature-check">✓</span> {f}</li>)}
                 </ul>
-                <button className={`plan-btn${isCurrentPlan(plan) ? " active" : ""}`} onClick={() => setCurrentPlan(plan)}>
+                <button className={`plan-btn btn btn-primary${isCurrentPlan(plan) ? " active" : ""}`} onClick={() => setCurrentPlan(plan)}>
                   {isCurrentPlan(plan) ? "Manage Plan" : "Get Started"}
                 </button>
               </div>
@@ -87,8 +89,8 @@ export default function BillingPage() {
           <div className="billing-row"><span className="billing-label">Next billing date</span><span className="billing-value">May 4, 2026</span></div>
           <div className="billing-row"><span className="billing-label">Payment method</span><span className="billing-value">{card.number ? card.number.slice(0, -4).replace(/\d/g, "•") + card.number.slice(-4) : "No card on file"}</span></div>
           <div className="billing-actions">
-            <button className="btn-secondary" onClick={() => setShowPayment(true)}>Update Payment</button>
-            <button className="btn-danger" onClick={() => { setCurrentPlan({}); setCard({ name:"",number:"",expiry:"",cvc:"" }); }}>Cancel Subscription</button>
+            <button className="btn-secondary btn btn-outline-secondary" onClick={() => setShowPayment(true)}>Update Payment</button>
+            <button className="btn-danger btn btn-outline-danger" onClick={() => { setCurrentPlan({}); setCard({ name:"",number:"",expiry:"",cvc:"" }); }}>Cancel Subscription</button>
           </div>
         </div>
       </div>

@@ -96,12 +96,12 @@ export default function CalendarPage() {
 
 
   return (
-    <div className="page-container">
-      <div className="page-header">
-        <h2 className="page-title">Calendar</h2>
+    <div className="page-container container">
+      <div className="page-header d-flex align-items-center justify-content-between">
+        <h2 className="page-title mb-0">Calendar</h2>
         {user && (
           <button
-            className="btn-primary"
+            className="btn-primary btn btn-primary"
             onClick={fetchAllEvents}
             disabled={isLoadingEvents}
           >
@@ -112,8 +112,8 @@ export default function CalendarPage() {
         <>
           {/* Calendar Component */}
           {isLoadingEvents && (
-            <div className="notification-box" style={{ position: "relative", top: "0", right: "0", width: "100%", marginBottom: "1rem" }}>
-              <div className="notification-item info">
+            <div className="notification-box position-relative top-0 end-0 w-100 mb-3">
+              <div className="notification-item info w-100">
                 <span>Loading events...</span>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function CalendarPage() {
 
           {/* Events Display Box */}
           {selectedDate && (
-            <div className="card" style={{ marginTop: "2rem" }}>
+            <div className="card shadow-sm mt-4">
               <EventList 
                 events={selectedDateEvents}
                 title={`Events on ${format(selectedDate, 'MMMM d, yyyy')}`}
